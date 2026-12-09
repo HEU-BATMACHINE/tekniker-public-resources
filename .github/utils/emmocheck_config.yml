@@ -1,37 +1,14 @@
-# Configuration for emmocheck, used by .github/workflows/ci_tests.yml
-#
-# tekniker.ttl re-declares some imported EMMO entities (Time, Speed, Area,
-# Force, Distance, VolumeFlowRate, Boolean, units, hasMeasurementUnit,
-# elucidation). Because they are declared here, emmocheck checks them as part
-# of tekniker. The import closure loads both EMMO 1.0.0-beta7 and EMMO 1.0.3
-# (the latter via chameo), so these entities carry two prefLabels/elucidations
-# from the imports, not from tekniker.ttl. The ontology is kept unchanged;
-# the affected tests are skipped or given exceptions below.
+# Configurations used when running emmocheck from the ci_tests workflow
 skip:
-  # The re-declared EMMO entities are not in the tekniker namespace
   - test_namespace
-  # Quantity dimensions are defined in the imported EMMO units, not in tekniker.ttl
-  - test_quantity_dimension
-  # Fails on imported units (LuminousEfficacyUnit, MagneticDipoleMomentUnit)
-  # because of the mixed EMMO versions; this test has no exceptions option
-  - test_dimensional_unit
 
-# Duplicate prefLabels come from EMMO 1.0.0-beta7 + 1.0.3 in the imports
-test_number_of_labels:
+test_quantity_dimension:
   exceptions:
-    - emmo.Time
-    - emmo.Speed
-    - emmo.Area
-    - emmo.Force
-    - emmo.Distance
-    - emmo.VolumeFlowRate
-    - emmo.Boolean
-
-# Duplicate elucidations come from EMMO 1.0.0-beta7 + 1.0.3 in the imports
-test_description:
-  exceptions:
-    - emmo.Time
-    - emmo.Force
-    - emmo.Distance
-    - emmo.VolumeFlowRate
-    - emmo.Boolean
+    - electrochemistry.ElectrochemicalQuantity
+    - electrochemistry.ElectrochemicalKineticQuantity
+    - electrochemistry.ElectrochemicalTransportQuantity
+    - electrochemistry.ElectrochemicalThermodynamicQuantity
+    - electrochemistry.ElectrochemicalConstant
+    - BattINFO.BatteryQuantity
+    # We ignore reaction rate constant since its dimensionality may vary
+    - electrochemistry.ReactionRateConstant
