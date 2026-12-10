@@ -14,7 +14,7 @@ jobs:
   fair:
     # Shared workflow from demo_fairontologytesting.
     # Keep the branch after "@" and fair-ref the same.
-    uses: HEU-BATMACHINE/demo_fairontologytesting/.github/workflows/fair_ontology_reusable.yml@exclude-foop-rules
+    uses: HEU-BATMACHINE/demo_fairontologytesting/.github/workflows/fair_ontology_reusable.yml@main
     with:
       ontology-files: tekniker.ttl
-      fair-ref: exclude-foop-rules
+      fair-ref: main
