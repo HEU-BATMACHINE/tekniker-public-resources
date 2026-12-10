@@ -1,0 +1,20 @@
+name: FAIR Ontology Quality Check
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  fair:
+    # Shared workflow from demo_fairontologytesting.
+    # Keep the branch after "@" and fair-ref the same.
+    uses: HEU-BATMACHINE/demo_fairontologytesting/.github/workflows/fair_ontology_reusable.yml@main
+    with:
+      ontology-files: tekniker.ttl
+      fair-ref: main
